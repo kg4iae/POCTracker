@@ -1,0 +1,88 @@
+<UserControl x:Class="POCTracker.Views.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Inventory and lots" Style="{StaticResource H1}"/>
+                <TextBlock Text="Receive a new test kit lot" Style="{StaticResource H2}" Margin="0,12,0,0"/>
+                <WrapPanel>
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="Test type" Style="{StaticResource Field}"/>
+                        <ComboBox x:Name="NewTypeBox"/>
+                    </StackPanel>
+                    <StackPanel Width="170" Margin="0,0,10,0">
+                        <TextBlock Text="Lot number (required)" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NewLotBox"/>
+                    </StackPanel>
+                    <StackPanel Width="150" Margin="0,0,10,0">
+                        <TextBlock Text="Manufacturer" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NewMakerBox"/>
+                    </StackPanel>
+                    <StackPanel Width="130" Margin="0,0,10,0">
+                        <TextBlock Text="Received" Style="{StaticResource Field}"/>
+                        <DatePicker x:Name="NewReceivedPicker"/>
+                    </StackPanel>
+                    <StackPanel Width="130" Margin="0,0,10,0">
+                        <TextBlock Text="Expiration (required)" Style="{StaticResource Field}"/>
+                        <DatePicker x:Name="NewExpiryPicker"/>
+                    </StackPanel>
+                    <StackPanel Width="80" Margin="0,0,10,0">
+                        <TextBlock Text="Quantity" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NewQtyBox" Text="25"/>
+                    </StackPanel>
+                    <StackPanel Width="150" Margin="0,0,10,0">
+                        <TextBlock Text="Notes" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NewNotesBox"/>
+                    </StackPanel>
+                    <Button x:Name="ReceiveLotButton" Content="Receive lot" Click="Receive_Click" VerticalAlignment="Bottom"
+                            Margin="0,0,0,1"/>
+                </WrapPanel>
+                <TextBlock x:Name="Msg" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="LotsGrid" Grid.Row="1" Margin="0,14,0,0" SelectionChanged="Lots_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Test" Binding="{Binding TestType}" Width="60"/>
+                <DataGridTextColumn Header="Lot number" Binding="{Binding LotNumber}" Width="*"/>
+                <DataGridTextColumn Header="Manufacturer" Binding="{Binding Manufacturer}" Width="150"/>
+                <DataGridTextColumn Header="Received" Binding="{Binding ReceivedDate}" Width="105"/>
+                <DataGridTextColumn Header="Expires" Binding="{Binding ExpirationDate}" Width="105"/>
+                <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="90"/>
+                <DataGridTextColumn Header="Expiry status" Binding="{Binding Status}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="330"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Selected lot" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="SelectedText" Style="{StaticResource Muted}" TextWrapping="Wrap"
+                               Text="Choose a lot in the table above."/>
+                    <TextBlock Text="Units to add (+) or remove (-)" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="DeltaBox" Text="-1"/>
+                    <TextBlock Text="Reason" Style="{StaticResource Field}"/>
+                    <ComboBox x:Name="ReasonBox"/>
+                    <Button x:Name="ApplyAdjustButton" Content="Apply stock change" Margin="0,12,0,0" Click="Adjust_Click"/>
+                    <TextBlock x:Name="AdjustMsg" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <DockPanel Grid.Column="2">
+                    <TextBlock DockPanel.Dock="Top" Text="Stock history for this lot" Style="{StaticResource H2}"/>
+                    <ListBox x:Name="MovementList" FontSize="12"/>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

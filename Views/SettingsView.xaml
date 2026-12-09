@@ -1,0 +1,175 @@
+<UserControl x:Class="POCTracker.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Settings" Style="{StaticResource H1}"/>
+                        <TextBlock Text="Organization and warnings" Style="{StaticResource H2}" Margin="0,12,0,0"/>
+                        <TextBlock Text="Organization name" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="OrgBox"/>
+                        <TextBlock Text="State" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="StateBox"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Low stock warning at" Style="{StaticResource Field}"/>
+                                <TextBox x:Name="LowStockBox"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Expiry warning (days)" Style="{StaticResource Field}"/>
+                                <TextBox x:Name="ExpiryDaysBox"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Backup reminder (days)" Style="{StaticResource Field}"/>
+                                <TextBox x:Name="ReminderDaysBox"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Lock after idle (minutes, 0 = never)" Style="{StaticResource Field}"/>
+                                <TextBox x:Name="AutoLockBox"/>
+                            </StackPanel>
+                        </Grid>
+                        <Button x:Name="SaveSettingsButton" Content="Save settings" Margin="0,16,0,0" HorizontalAlignment="Left"
+                                Click="SaveSettings_Click"/>
+                        <TextBlock x:Name="SettingsMsg" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Password" Style="{StaticResource H2}" Margin="0,4,0,10"/>
+                        <TextBlock Text="The password opens the database. Change it only for this user."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                        <TextBlock Text="Current password" Style="{StaticResource Field}"/>
+                        <PasswordBox x:Name="OldPwdBox"/>
+                        <TextBlock Text="New password (8 characters or more)" Style="{StaticResource Field}"/>
+                        <PasswordBox x:Name="NewPwdBox"/>
+                        <TextBlock Text="Repeat new password" Style="{StaticResource Field}"/>
+                        <PasswordBox x:Name="NewPwd2Box"/>
+                        <Button x:Name="ChangePasswordButton" Content="Change password" Margin="0,16,0,0" HorizontalAlignment="Left"
+                                Click="ChangePassword_Click"/>
+                        <TextBlock x:Name="PwdMsg" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border x:Name="UsersCard" Style="{StaticResource Card}" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="330"/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                        <TextBlock DockPanel.Dock="Top" Text="Users" Style="{StaticResource H2}"/>
+                        <DataGrid x:Name="UsersGrid" Height="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="User name" Binding="{Binding Username}" Width="*"/>
+                                <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="120"/>
+                                <DataGridTextColumn Header="Created" Binding="{Binding Created}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Add a user" Style="{StaticResource H2}"/>
+                        <TextBlock Text="User name" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NewUserNameBox"/>
+                        <TextBlock Text="Role (Viewer can read only)" Style="{StaticResource Field}"/>
+                        <ComboBox x:Name="NewUserRoleBox"/>
+                        <TextBlock Text="Password (8 characters or more)" Style="{StaticResource Field}"/>
+                        <PasswordBox x:Name="NewUserPwdBox"/>
+                        <Button x:Name="AddUserButton" Content="Add user" Margin="0,14,0,0" HorizontalAlignment="Left"
+                                Click="AddUser_Click"/>
+                        <TextBlock x:Name="UserMsg" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="Backup and restore" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="LastBackupText" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="BackupButton" Content="Back up now" Click="Backup_Click"/>
+                        <Button x:Name="RestoreButton" Content="Restore from a backup folder" Style="{StaticResource SecondaryButton}"
+                                Margin="8,0,0,0" Click="Restore_Click"/>
+                        <Button x:Name="CheckBackupButton" Content="Check a backup" Style="{StaticResource SecondaryButton}"
+                                Margin="8,0,0,0" Click="CheckBackup_Click"/>
+                        <Button x:Name="ExportAllButton" Content="Export all data (CSV)" Style="{StaticResource SecondaryButton}"
+                                Margin="8,0,0,0" Click="ExportAll_Click"/>
+                        <Button x:Name="OpenFolderButton" Content="Open data folder" Style="{StaticResource SecondaryButton}"
+                                Margin="8,0,0,0" Click="OpenFolder_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="BackupMsg" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Audit log (who did what)" Style="{StaticResource H2}"/>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <StackPanel Width="120" Margin="0,0,8,0">
+                            <TextBlock Text="From (date)" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="AuditFromBox" ToolTip="yyyy-mm-dd"/>
+                        </StackPanel>
+                        <StackPanel Width="120" Margin="0,0,8,0">
+                            <TextBlock Text="To (date)" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="AuditToBox" ToolTip="yyyy-mm-dd"/>
+                        </StackPanel>
+                        <StackPanel Width="140" Margin="0,0,8,0">
+                            <TextBlock Text="User" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="AuditUserBox"/>
+                        </StackPanel>
+                        <StackPanel Width="170" Margin="0,0,8,0">
+                            <TextBlock Text="Action contains" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="AuditActionBox"/>
+                        </StackPanel>
+                        <Button x:Name="AuditApplyButton" Content="Apply" Click="AuditApply_Click"
+                                VerticalAlignment="Bottom" Margin="0,0,8,1"/>
+                        <Button x:Name="AuditNewestButton" Content="Newest" Style="{StaticResource SecondaryButton}"
+                                Click="AuditNewest_Click" VerticalAlignment="Bottom" Margin="0,0,8,1"/>
+                        <Button x:Name="AuditOlderButton" Content="Show older" Style="{StaticResource SecondaryButton}"
+                                Click="AuditOlder_Click" VerticalAlignment="Bottom" Margin="0,0,8,1"/>
+                        <Button x:Name="AuditPdfButton" Content="Export PDF" Style="{StaticResource SecondaryButton}"
+                                Click="AuditPdf_Click" VerticalAlignment="Bottom" Margin="0,0,8,1"/>
+                        <Button x:Name="AuditCsvButton" Content="Export CSV" Style="{StaticResource SecondaryButton}"
+                                Click="AuditCsv_Click" VerticalAlignment="Bottom" Margin="0,0,0,1"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="AuditCountText" DockPanel.Dock="Top" Style="{StaticResource Muted}"
+                               Margin="0,0,0,6"/>
+                    <DataGrid x:Name="AuditGrid" Height="280" IsReadOnly="True" CanUserAddRows="False"
+                              CanUserDeleteRows="False" CanUserReorderColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="When" Binding="{Binding Ts}" Width="140"/>
+                            <DataGridTextColumn Header="User" Binding="{Binding User}" Width="100"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="180"/>
+                            <DataGridTextColumn Header="Record" Binding="{Binding Ref}" Width="140"/>
+                            <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>POCTracker</AssemblyName>
+    <RootNamespace>POCTracker</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>POC Tracker</Product>
+    <Company>POC Tracker</Company>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The UI check tool is a separate project. Keep it out of the app build. -->
+    <Compile Remove="tools/**/*.cs" />
+    <None Remove="tools/**" />
+    <EmbeddedResource Remove="tools/**" />
+    <Page Remove="tools/**/*.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="11.0.1" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,76 @@
+<UserControl x:Class="POCTracker.Views.MileageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Mileage" Style="{StaticResource H1}"/>
+                <TextBlock Text="Add an outreach trip" Style="{StaticResource H2}" Margin="0,12,0,0"/>
+                <WrapPanel>
+                    <StackPanel Width="130" Margin="0,0,10,0">
+                        <TextBlock Text="Trip date" Style="{StaticResource Field}"/>
+                        <DatePicker x:Name="TripDatePicker"/>
+                    </StackPanel>
+                    <StackPanel Width="150" Margin="0,0,10,0">
+                        <TextBlock Text="Staff" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="StaffBox"/>
+                    </StackPanel>
+                    <StackPanel Width="180" Margin="0,0,10,0">
+                        <TextBlock Text="Purpose" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="PurposeBox"/>
+                    </StackPanel>
+                    <StackPanel Width="180" Margin="0,0,10,0">
+                        <TextBlock Text="Outreach site" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="SiteBox"/>
+                    </StackPanel>
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="Start odometer" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="StartBox"/>
+                    </StackPanel>
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="End odometer" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="EndBox"/>
+                    </StackPanel>
+                    <StackPanel Width="110" Margin="0,0,10,0">
+                        <TextBlock Text="Miles (if no odometer)" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="MilesBox"/>
+                    </StackPanel>
+                    <StackPanel Width="160" Margin="0,0,10,0">
+                        <TextBlock Text="Notes" Style="{StaticResource Field}"/>
+                        <TextBox x:Name="NotesBox"/>
+                    </StackPanel>
+                    <Button x:Name="SaveTripButton" Content="Save trip" Click="Save_Click" VerticalAlignment="Bottom" Margin="0,0,0,1"/>
+                </WrapPanel>
+                <TextBlock x:Name="Msg" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,14,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Month" Style="{StaticResource Field}" Margin="0,8,8,0"/>
+                    <ComboBox x:Name="MonthBox" Width="150" SelectionChanged="Filter_Changed"/>
+                    <TextBlock Text="Year" Style="{StaticResource Field}" Margin="14,8,8,0"/>
+                    <ComboBox x:Name="YearBox" Width="100" SelectionChanged="Filter_Changed"/>
+                    <TextBlock x:Name="TotalText" FontWeight="SemiBold" Margin="20,8,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <DataGrid x:Name="Grid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="100"/>
+                        <DataGridTextColumn Header="Staff" Binding="{Binding Staff}" Width="140"/>
+                        <DataGridTextColumn Header="Purpose" Binding="{Binding Purpose}" Width="*"/>
+                        <DataGridTextColumn Header="Site" Binding="{Binding Site}" Width="*"/>
+                        <DataGridTextColumn Header="Start" Binding="{Binding Start}" Width="80"/>
+                        <DataGridTextColumn Header="End" Binding="{Binding End}" Width="80"/>
+                        <DataGridTextColumn Header="Miles" Binding="{Binding Miles, StringFormat=0.0}" Width="70"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

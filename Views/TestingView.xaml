@@ -1,0 +1,85 @@
+<UserControl x:Class="POCTracker.Views.TestingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="420"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource Card}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Record a test" Style="{StaticResource H1}"/>
+                    <TextBlock Text="One test uses one kit from the chosen lot." Style="{StaticResource Muted}"
+                               Margin="0,2,0,0"/>
+
+                    <TextBlock Text="Patient (required)" Style="{StaticResource Field}"/>
+                    <ComboBox x:Name="PatientBox" DisplayMemberPath="Display"/>
+
+                    <TextBlock Text="Test type" Style="{StaticResource Field}"/>
+                    <ComboBox x:Name="TypeBox" SelectionChanged="Type_Changed"/>
+
+                    <TextBlock Text="Kit lot (required)" Style="{StaticResource Field}"/>
+                    <ComboBox x:Name="LotBox" DisplayMemberPath="Display"/>
+                    <TextBlock x:Name="LotHint" Style="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0"/>
+
+                    <TextBlock Text="Collection date" Style="{StaticResource Field}"/>
+                    <DatePicker x:Name="DatePicker"/>
+
+                    <TextBlock Text="Site" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="SiteBox"/>
+
+                    <TextBlock Text="Tester" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="TesterBox"/>
+
+                    <TextBlock Text="Result (required)" Style="{StaticResource Field}"/>
+                    <ComboBox x:Name="ResultBox"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Confirmatory result" Style="{StaticResource Field}"/>
+                            <ComboBox x:Name="ConfirmBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Confirmatory date" Style="{StaticResource Field}"/>
+                            <DatePicker x:Name="ConfirmDatePicker"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Linkage to care note" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="LinkageBox" Height="52" AcceptsReturn="True" TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"/>
+
+                    <Button x:Name="SaveTestButton" Content="Save test" Margin="0,16,0,0" Height="36" Click="Save_Click"/>
+
+                    <TextBlock x:Name="Msg" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Recent tests" Style="{StaticResource H2}"/>
+                <DataGrid x:Name="RecentGrid">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="95"/>
+                        <DataGridTextColumn Header="Patient" Binding="{Binding Patient}" Width="*"/>
+                        <DataGridTextColumn Header="Test" Binding="{Binding Type}" Width="60"/>
+                        <DataGridTextColumn Header="Lot" Binding="{Binding Lot}" Width="130"/>
+                        <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="110"/>
+                        <DataGridTextColumn Header="Conf." Binding="{Binding Confirmatory}" Width="80"/>
+                        <DataGridTextColumn Header="Site" Binding="{Binding Site}" Width="110"/>
+                        <DataGridTextColumn Header="Tester" Binding="{Binding Tester}" Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+# Build artifacts
+bin/
+obj/
+publish/
+ui-run/
+
+# User data / secrets
+*.db
+*.key
+*.log
+data/
+forms/
+
+# IDE
+.vs/
+*.user

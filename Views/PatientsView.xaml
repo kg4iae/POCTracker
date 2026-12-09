@@ -1,0 +1,112 @@
+<UserControl x:Class="POCTracker.Views.PatientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="1.05*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBlock Text="Patients" Style="{StaticResource H1}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBox x:Name="SearchBox" Width="260" TextChanged="Search_Changed"
+                             ToolTip="Search by code, name or phone"/>
+                    <TextBlock x:Name="CountText" Style="{StaticResource Muted}" Margin="12,0,0,0"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+            <DataGrid x:Name="Grid" SelectionChanged="Grid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="110"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="DOB" Binding="{Binding Dob}" Width="95"/>
+                    <DataGridTextColumn Header="Sex" Binding="{Binding Sex}" Width="80"/>
+                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="120"/>
+                    <DataGridTextColumn Header="Tests" Binding="{Binding Tests}" Width="55"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <Border Grid.Column="2" Style="{StaticResource Card}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Patient record" Style="{StaticResource H2}"/>
+                    <TextBlock Text="Patient code (required)" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="CodeBox"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="First name" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="FirstBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Last name" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="LastBox"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Date of birth" Style="{StaticResource Field}"/>
+                            <DatePicker x:Name="DobPicker"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Sex" Style="{StaticResource Field}"/>
+                            <ComboBox x:Name="SexBox"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Phone" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="PhoneBox"/>
+
+                    <TextBlock Text="Address" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="AddressBox"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Race" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="RaceBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Ethnicity" Style="{StaticResource Field}"/>
+                            <TextBox x:Name="EthnicityBox"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Notes" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="NotesBox" Height="60" AcceptsReturn="True" TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="SavePatientButton" Content="Save patient" Click="Save_Click"/>
+                        <Button x:Name="NewPatientButton" Content="New" Click="New_Click" Style="{StaticResource SecondaryButton}"
+                                Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="Msg" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap"/>
+
+                    <TextBlock Text="Tests for this patient" Style="{StaticResource Field}" Margin="0,20,0,6"/>
+                    <ListBox x:Name="HistoryList" Height="150" FontSize="12"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

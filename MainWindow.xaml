@@ -1,0 +1,58 @@
+<Window x:Class="POCTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="POC Tracker" Height="860" Width="1340" MinHeight="700" MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBg}" FontFamily="Segoe UI" FontSize="13">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="212"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource BrandDark}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="18,22,18,14">
+                    <TextBlock Text="POC Tracker" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock x:Name="OrgText" Foreground="#9FC4B9" FontSize="11" Margin="0,4,0,0"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="18,0,18,18">
+                    <TextBlock x:Name="UserText" Foreground="#9FC4B9" FontSize="11" Margin="0,0,0,8"
+                               TextWrapping="Wrap"/>
+                    <Button Content="Sign out" Click="SignOut_Click" Background="#15574A"/>
+                    <Button x:Name="LockButton" Content="Lock now" Click="Lock_Click" Background="#15574A" Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel Margin="10,6,10,0">
+                    <TextBlock Text="FIND A PATIENT" Foreground="#7FA79C" FontSize="10" FontWeight="Bold"
+                               Margin="4,0,0,4"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="52"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="FindBox" Grid.Column="0" FontSize="12" Padding="6,5"
+                                 ToolTip="Code, name or phone"
+                                 KeyDown="Find_KeyDown"/>
+                        <Button x:Name="FindButton" Grid.Column="2" Content="Find" Click="Find_Click"
+                                Padding="4,5" FontSize="12"/>
+                    </Grid>
+
+                    <Button x:Name="NavDashboard" Content="Dashboard" Tag="dash" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavPatients" Content="Patients" Tag="patients" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavTesting" Content="Testing" Tag="testing" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavInventory" Content="Inventory and lots" Tag="inventory" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavForms" Content="State forms" Tag="forms" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavMileage" Content="Mileage" Tag="mileage" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavReports" Content="Monthly reports" Tag="reports" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                    <Button x:Name="NavSettings" Content="Settings and backup" Tag="settings" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ContentControl x:Name="Host" Grid.Column="1"/>
+    </Grid>
+</Window>

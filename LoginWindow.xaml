@@ -1,0 +1,41 @@
+<Window x:Class="POCTracker.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="POC Tracker" Height="620" Width="460"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource PageBg}" FontFamily="Segoe UI" FontSize="13">
+    <Grid>
+        <Border Width="380" VerticalAlignment="Center" HorizontalAlignment="Center"
+                Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                CornerRadius="8" Padding="28">
+            <StackPanel>
+                <TextBlock Text="POC TRACKER" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Brand}"/>
+                <TextBlock x:Name="Heading" Text="Sign in" FontSize="24" FontWeight="SemiBold" Margin="0,6,0,4"/>
+                <TextBlock x:Name="Sub" TextWrapping="Wrap" Foreground="{StaticResource Sub}" FontSize="12"/>
+
+                <TextBlock Text="User name" Style="{StaticResource Field}"/>
+                <TextBox x:Name="UsernameBox" Text="admin"/>
+
+                <TextBlock Text="Password" Style="{StaticResource Field}"/>
+                <PasswordBox x:Name="PasswordBox"/>
+
+                <StackPanel x:Name="ConfirmPanel" Visibility="Collapsed">
+                    <TextBlock Text="Repeat password" Style="{StaticResource Field}"/>
+                    <PasswordBox x:Name="ConfirmBox"/>
+                </StackPanel>
+
+                <Button x:Name="ActionButton" Content="Sign in" Height="40" Margin="0,20,0,0"
+                        Click="Action_Click"/>
+
+                <TextBlock x:Name="ErrorText" Foreground="{StaticResource Danger}" TextWrapping="Wrap"
+                           FontSize="12" Margin="0,12,0,0"/>
+
+                <Button x:Name="ForgotButton" Content="Forgot password - use the recovery code"
+                        Style="{StaticResource SecondaryButton}" Margin="0,12,0,0" Click="Forgot_Click"/>
+
+                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Sub}" FontSize="11" Margin="0,20,0,0"
+                           Text="The password locks the database. If you lose it, the data cannot be opened. Write it down and keep it in a safe place."/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
