@@ -19,13 +19,21 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x' # Matches your project's .NET 10 stack
+          dotnet-version: '10.0.x'
+
+      - name: Set the version
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ($tag -like 'v*') { $v = $tag.Substring(1) } else { $v = '1.0.0' }
+          "value=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Version: $v"
 
       - name: Restore dependencies
         run: dotnet restore POCTracker.csproj
 
       - name: Publish Application
-        # This uses the exact publish command from your README
         run: dotnet publish POCTracker.csproj -c Release -r win-x64 --self-contained true -o publish
 
       - name: Install Inno Setup
@@ -33,16 +41,36 @@ jobs:
         shell: pwsh
 
       - name: Build Installer with Inno Setup
-        # This runs the script we'll create below
-        run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss
         shell: pwsh
+        run: |
+          $iscc = @(
+            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
+            'C:\Program Files\Inno Setup 6\ISCC.exe'
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw 'ISCC.exe was not found after the Inno Setup install.' }
+          Write-Host "Using $iscc"
+          & $iscc "/DMyAppVersion=${{ steps.version.outputs.value }}" 'installer\setup.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check the setup file exists
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem 'installer\output\POCTracker-Setup-*.exe'
+          if (-not $setup) { throw 'The setup file was not created.' }
+          $setup | Format-Table Name, Length
+
+      - name: Keep the setup file as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: POCTracker-Setup
+          path: installer/output/POCTracker-Setup-*.exe
 
       - name: Create GitHub Release
+        # A release needs a tag, so this step is skipped for a manual run on a branch.
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          # The .iss script outputs to the 'installer\output' folder
           files: ./installer/output/POCTracker-Setup-*.exe
-          generate_release_notes: true # Auto-generate notes from commits
+          generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -3,13 +3,13 @@ bin/
 obj/
 publish/
 ui-run/
+installer/output/
 
 # User data / secrets
 *.db
 *.key
 *.log
-data/
-forms/
+/forms/
 
 # IDE
 .vs/
