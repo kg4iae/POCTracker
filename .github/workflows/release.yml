@@ -1,0 +1,48 @@
+name: Build and Release Setup
+
+on:
+  push:
+    tags:
+      - 'v*' # Triggers on tags like v1.0.0
+  workflow_dispatch: # Allows manual trigger from Actions tab
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    permissions:
+      contents: write # Needed to create a release
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x' # Matches your project's .NET 10 stack
+
+      - name: Restore dependencies
+        run: dotnet restore POCTracker.csproj
+
+      - name: Publish Application
+        # This uses the exact publish command from your README
+        run: dotnet publish POCTracker.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+        shell: pwsh
+
+      - name: Build Installer with Inno Setup
+        # This runs the script we'll create below
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss
+        shell: pwsh
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # The .iss script outputs to the 'installer\output' folder
+          files: ./installer/output/POCTracker-Setup-*.exe
+          generate_release_notes: true # Auto-generate notes from commits
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
